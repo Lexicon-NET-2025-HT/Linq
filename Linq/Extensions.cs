@@ -15,4 +15,10 @@ internal static class Extensions
                 yield return item;
         }
     }
+
+    public static void ForEach<T>(this IEnumerable<T> sourse, Action<T> action)
+    {
+        foreach(T item in sourse)
+                action(item); 
+    }
 }

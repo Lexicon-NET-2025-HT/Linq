@@ -32,11 +32,14 @@ namespace Linq
             //}
 
 
-            var ages = persons.Where(p => Over30(p)).Select(p => new PersonDto
+             persons.Where(p => Over30(p))
+              .Select(p => new PersonDto
             {
                 Name = p.Name,
                 NamesLength = p.Name.Length
-            }).ToList();
+            })
+          //  .ToList()
+            .ForEach(p => Console.WriteLine(p));
 
 
             var firstNisse = persons.FirstOrDefault(p => p.Name.Equals("Nisse"));
